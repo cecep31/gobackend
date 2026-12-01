@@ -3,7 +3,8 @@ package posts
 import (
 	"gobackend/pkg/entities"
 
-	"github.com/google/uuid"
+	"uuid"
+
 	"gorm.io/gorm"
 )
 
@@ -30,7 +31,7 @@ func NewRepo(db *gorm.DB) Repository {
 }
 
 func (r *repository) CreatePost(post *entities.Post) (*entities.Post, error) {
-	post.ID = uuid.New()
+	post.ID = uuid.NewV7()
 	err := r.Db.Create(&post).Error
 	if err != nil {
 		return nil, err

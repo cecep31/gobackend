@@ -3,7 +3,7 @@ package posts
 import (
 	"gobackend/database/template"
 
-	"github.com/google/uuid"
+	"uuid"
 )
 
 type PostCreate struct {

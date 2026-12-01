@@ -4,7 +4,7 @@ import (
 	"gobackend/database/template"
 	"time"
 
-	"github.com/google/uuid"
+	"uuid"
 )
 
 type Files struct {

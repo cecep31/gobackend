@@ -7,9 +7,10 @@ import (
 	"gobackend/pkg/utils"
 	"strconv"
 
+	"uuid"
+
 	"github.com/gofiber/fiber/v3"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/google/uuid"
 )
 
 func AddPost(service posts.Service) fiber.Handler {

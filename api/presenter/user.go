@@ -4,8 +4,9 @@ import (
 	"gobackend/pkg/entities"
 	"time"
 
+	"uuid"
+
 	"github.com/gofiber/fiber/v3"
-	"github.com/google/uuid"
 )
 
 type User struct {

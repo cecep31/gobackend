@@ -5,8 +5,9 @@ import (
 	"gobackend/pkg/user"
 	"gobackend/pkg/utils"
 
+	"uuid"
+
 	"github.com/gofiber/fiber/v3"
-	"github.com/google/uuid"
 )
 
 func AddUser(service user.Service) fiber.Handler {

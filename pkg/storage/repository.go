@@ -6,7 +6,8 @@ import (
 	"mime/multipart"
 	"os"
 
-	"github.com/google/uuid"
+	"uuid"
+
 	"github.com/minio/minio-go/v7"
 	"gorm.io/gorm"
 )

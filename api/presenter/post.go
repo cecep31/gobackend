@@ -4,8 +4,9 @@ import (
 	"gobackend/database/template"
 	"gobackend/pkg/entities"
 
+	"uuid"
+
 	"github.com/gofiber/fiber/v3"
-	"github.com/google/uuid"
 )
 
 type post struct {

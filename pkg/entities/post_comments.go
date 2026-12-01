@@ -3,7 +3,7 @@ package entities
 import (
 	"gobackend/database/template"
 
-	"github.com/google/uuid"
+	"uuid"
 )
 
 type PostComments struct {

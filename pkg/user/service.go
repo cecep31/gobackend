@@ -3,7 +3,8 @@ package user
 import (
 	"gobackend/pkg/entities"
 
-	"github.com/google/uuid"
+	"uuid"
+
 	"golang.org/x/crypto/bcrypt"
 )
 

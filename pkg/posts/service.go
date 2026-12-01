@@ -9,7 +9,7 @@ import (
 	"mime/multipart"
 	"path/filepath"
 
-	"github.com/google/uuid"
+	"uuid"
 )
 
 type Service interface {
