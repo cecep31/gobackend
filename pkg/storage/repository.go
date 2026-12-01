@@ -1,18 +1,18 @@
 package storage
 
 import (
+	"context"
 	"gobackend/pkg/entities"
 	"mime/multipart"
 	"os"
 
 	"github.com/google/uuid"
 	"github.com/minio/minio-go/v7"
-	"github.com/valyala/fasthttp"
 	"gorm.io/gorm"
 )
 
 type Repository interface {
-	UploadFile(ctx *fasthttp.RequestCtx, objectname string, file *multipart.FileHeader) error
+	UploadFile(ctx context.Context, objectname string, file *multipart.FileHeader) error
 	AddFileRecord(filename string, path string, size int64, contentType string, Creator uuid.UUID) error
 }
 
@@ -28,7 +28,7 @@ func NewRepo(minioclient *minio.Client, db *gorm.DB) Repository {
 	}
 }
 
-func (repo *repository) UploadFile(ctx *fasthttp.RequestCtx, objectName string, file *multipart.FileHeader) error {
+func (repo *repository) UploadFile(ctx context.Context, objectName string, file *multipart.FileHeader) error {
 	src, err := file.Open()
 	if err != nil {
 		return err

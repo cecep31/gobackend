@@ -1,6 +1,7 @@
 package posts
 
 import (
+	"context"
 	"fmt"
 	"gobackend/pkg/entities"
 	"gobackend/pkg/storage"
@@ -9,7 +10,6 @@ import (
 	"path/filepath"
 
 	"github.com/google/uuid"
-	"github.com/valyala/fasthttp"
 )
 
 type Service interface {
@@ -22,7 +22,7 @@ type Service interface {
 	UpdatePost(post *PostUpdate) error
 	GetPostByid(id string) (*entities.Post, error)
 	DeletePost(id string) error
-	UploadPhoto(ctx *fasthttp.RequestCtx, file *multipart.FileHeader, uploader uuid.UUID) (string, error)
+	UploadPhoto(ctx context.Context, file *multipart.FileHeader, uploader uuid.UUID) (string, error)
 	ValidFileExtension(filename string, allowedExtensions []string) bool
 }
 
@@ -81,7 +81,7 @@ func (s *service) DeletePost(id string) error {
 	return s.repository.DeletePostById(post)
 }
 
-func (s *service) UploadPhoto(ctx *fasthttp.RequestCtx, file *multipart.FileHeader, uploader uuid.UUID) (string, error) {
+func (s *service) UploadPhoto(ctx context.Context, file *multipart.FileHeader, uploader uuid.UUID) (string, error) {
 	generatedfilename, _ := utils.GenerateRandomString(15, file.Filename)
 	uploadFilename := fmt.Sprintf("post_photo/%s", generatedfilename)
 	if err := s.minioRepository.UploadFile(ctx, uploadFilename, file); err != nil {

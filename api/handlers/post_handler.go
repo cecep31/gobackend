@@ -7,15 +7,15 @@ import (
 	"gobackend/pkg/utils"
 	"strconv"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 )
 
 func AddPost(service posts.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		var requestBody posts.PostCreate
-		err := c.BodyParser(&requestBody)
+		err := c.Bind().Body(&requestBody)
 		if err != nil {
 			return c.Status(fiber.StatusBadRequest).JSON(presenter.PostErrorResponse(err.Error()))
 		}
@@ -44,10 +44,10 @@ func AddPost(service posts.Service) fiber.Handler {
 }
 
 func UpdatePost(service posts.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		param_post_id := c.Params("id")
 		var requestBody posts.PostUpdate
-		err := c.BodyParser(&requestBody)
+		err := c.Bind().Body(&requestBody)
 		if err != nil {
 			return c.Status(fiber.StatusBadRequest).JSON(presenter.PostErrorResponse(err.Error()))
 		}
@@ -67,7 +67,7 @@ func UpdatePost(service posts.Service) fiber.Handler {
 }
 
 func GetPostsRandom(service posts.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		postsdata, err := service.GetPostsRandom()
 		if err != nil {
 			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
@@ -87,7 +87,7 @@ func GetPostsRandom(service posts.Service) fiber.Handler {
 }
 
 func GetPosts(service posts.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 
 		offset := c.Query("offset", "0")
 		limit := c.Query("limit", "100")
@@ -114,7 +114,7 @@ func GetPosts(service posts.Service) fiber.Handler {
 	}
 }
 func GetPost(service posts.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		slug := c.Params("slug")
 		post, err := service.GetPost(slug)
 		if err != nil {
@@ -125,7 +125,7 @@ func GetPost(service posts.Service) fiber.Handler {
 }
 
 func DeletePost(service posts.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		id := c.Params("id")
 		_, err := service.GetPostByid(id)
 		if err != nil {
@@ -140,7 +140,7 @@ func DeletePost(service posts.Service) fiber.Handler {
 }
 
 func UploadPhotoHandler(service posts.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		if form, err := c.MultipartForm(); err == nil {
 			// => *multipart.Form
 

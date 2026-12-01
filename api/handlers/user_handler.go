@@ -5,14 +5,14 @@ import (
 	"gobackend/pkg/user"
 	"gobackend/pkg/utils"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
 )
 
 func AddUser(service user.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		var requestBody user.Users
-		err := c.BodyParser(&requestBody)
+		err := c.Bind().Body(&requestBody)
 		if err != nil {
 			c.Status(fiber.StatusBadRequest)
 			return c.JSON(presenter.UserErrorResponse(err))
@@ -30,7 +30,7 @@ func AddUser(service user.Service) fiber.Handler {
 	}
 }
 func GetUsers(service user.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		user, err := service.GetUsers()
 		if err != nil {
 			return c.JSON(presenter.UserErrorResponse(err))
@@ -39,7 +39,7 @@ func GetUsers(service user.Service) fiber.Handler {
 	}
 }
 func GetUser(service user.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		idparam := c.Params("id")
 		id, err := uuid.Parse(idparam)
 		if err != nil {
@@ -54,7 +54,7 @@ func GetUser(service user.Service) fiber.Handler {
 }
 
 func DeletUser(service user.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		idparam := c.Params("id")
 		id, err := uuid.Parse(idparam)
 		if err != nil {

@@ -11,7 +11,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
@@ -32,13 +32,13 @@ func Googleapi() {
 	}
 }
 
-func LoginWithOAuth(ctx *fiber.Ctx) error {
+func LoginWithOAuth(ctx fiber.Ctx) error {
 	authURL := Googleoauth.AuthCodeURL("state")
-	return ctx.Redirect(authURL)
+	return ctx.Redirect().To(authURL)
 }
 
 func HandleOAuthCallback(service auth.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		code := c.FormValue("code")
 		token, err := Googleoauth.Exchange(c.Context(), code)
 		if err != nil {
@@ -66,16 +66,16 @@ func HandleOAuthCallback(service auth.Service) fiber.Handler {
 			SameSite: "strict",
 		}
 		c.Cookie(&cookie)
-		return c.Redirect("https://" + domain)
+		return c.Redirect().To("https://" + domain)
 	}
 }
 
 func HandleLogin(authservice auth.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 
 		var logininput auth.LoginInput
 
-		if err := c.BodyParser(&logininput); err != nil {
+		if err := c.Bind().Body(&logininput); err != nil {
 			return c.SendStatus(fiber.StatusBadRequest)
 		}
 
@@ -122,7 +122,7 @@ func HandleLogin(authservice auth.Service) fiber.Handler {
 }
 
 func GetUserProfile(service auth.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		userlocal := c.Locals("user").(*jwt.Token)
 		claims := userlocal.Claims.(jwt.MapClaims)
 		id := claims["id"].(string)
@@ -137,14 +137,14 @@ func GetUserProfile(service auth.Service) fiber.Handler {
 }
 
 func UpdateUserProfile(service auth.Service) fiber.Handler {
-	return func(c *fiber.Ctx) error {
+	return func(c fiber.Ctx) error {
 		userlocal := c.Locals("user").(*jwt.Token)
 		claims := userlocal.Claims.(jwt.MapClaims)
 		id := claims["id"].(string)
 
 		var requestBody entities.User
 
-		if err := c.BodyParser(&requestBody); err != nil {
+		if err := c.Bind().Body(&requestBody); err != nil {
 			return err
 		}
 

@@ -7,14 +7,14 @@ import (
 	"gobackend/pkg/posts"
 	"gobackend/pkg/user"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 func UserRouter(app fiber.Router, service user.Service) {
 	app.Post("users", middleware.Protected(), handlers.AddUser(service))
 	app.Get("users", middleware.Protected(), handlers.GetUsers(service))
 	app.Get("users/:id", handlers.GetUser(service))
-	app.Put("users/:id", middleware.Protected(), middleware.IsSuperAdmin, func(c *fiber.Ctx) error {
+	app.Put("users/:id", middleware.Protected(), middleware.IsSuperAdmin, func(c fiber.Ctx) error {
 		return c.SendStatus(fiber.StatusServiceUnavailable)
 	})
 	app.Delete("users/:id", middleware.Protected(), middleware.IsSuperAdmin, handlers.DeletUser(service))

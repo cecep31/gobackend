@@ -1,18 +1,19 @@
 package auth
 
 import (
+	"encoding/json"
 	"fmt"
-	"gobackend/pkg/entities"
-	"gobackend/pkg/user"
 	"io"
 	"net/http"
 	"net/url"
 	"os"
 	"time"
 
-	"github.com/bytedance/sonic"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
+
+	"gobackend/pkg/entities"
+	"gobackend/pkg/user"
 )
 
 type Service interface {
@@ -61,7 +62,7 @@ func (service *serivce) GetUserInfoGoogle(token string) (*GoogleResponse, error)
 	}
 	var data GoogleResponse
 
-	err = sonic.Unmarshal(body, &data)
+	err = json.Unmarshal(body, &data)
 	if err != nil {
 		return nil, err
 	}

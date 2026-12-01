@@ -1,6 +1,6 @@
 package presenter
 
-import "github.com/gofiber/fiber/v2"
+import "github.com/gofiber/fiber/v3"
 
 func ErrorResponse(error interface{}, message ...string) *fiber.Map {
 	var msg string

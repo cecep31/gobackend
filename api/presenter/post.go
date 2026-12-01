@@ -4,7 +4,7 @@ import (
 	"gobackend/database/template"
 	"gobackend/pkg/entities"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
 )
 

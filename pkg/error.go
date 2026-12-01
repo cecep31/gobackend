@@ -1,8 +1,8 @@
 package pkg
 
 type Error struct {
-	Status  int    `json:"status"`
-	Code    string `json:"code"`
+	Status  int    `json:"-"`
+	Success bool   `json:"success"`
 	Message string `json:"message"`
 }
 
@@ -11,17 +11,17 @@ func (e *Error) Error() string {
 }
 
 func EntityNotFound(m string) *Error {
-	return &Error{Status: 404, Code: "entity-not-found", Message: m}
+	return &Error{Status: 404, Success: false, Message: m}
 }
 
 func BadRequest(m string) *Error {
-	return &Error{Status: 400, Code: "bad-request", Message: m}
+	return &Error{Status: 400, Success: false, Message: m}
 }
 
 func Unexpected(m string) *Error {
-	return &Error{Status: 500, Code: "internal-server", Message: m}
+	return &Error{Status: 500, Success: false, Message: m}
 }
 
 func CredentionProtect(m string) *Error {
-	return &Error{Status: 403, Code: "Forbidden access", Message: m}
+	return &Error{Status: 403, Success: false, Message: m}
 }
